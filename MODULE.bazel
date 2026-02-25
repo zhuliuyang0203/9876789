@@ -34,6 +34,12 @@ single_version_override(
     patches = ["//java:rules_jvm_external_javadoc.patch"],
 )
 
+git_override(
+    module_name = "rules_ruby",
+    commit = "def6f129710043bac2276c956df4775b05be6fc1",
+    remote = "https://github.com/bazel-contrib/rules_ruby",
+)
+
 multitool = use_extension("@rules_multitool//multitool:extension.bzl", "multitool")
 multitool.hub(lockfile = "//:multitool.lock.json")
 use_repo(multitool, "multitool")
@@ -259,7 +265,7 @@ ruby.toolchain(
         "curl",
         "libyaml",
     ],
-    ruby_build_version = "20260110",
+    portable_ruby = True,
     version_file = "//:rb/.ruby-version",
 )
 ruby.bundle_fetch(
@@ -358,6 +364,9 @@ ruby.bundle_fetch(
     },
     gemfile = "//:rb/Gemfile",
     gemfile_lock = "//:rb/Gemfile.lock",
+    jar_checksums = {
+        "org.snakeyaml:snakeyaml-engine:2.10": "c99d9fd66c7c251d881a9cd95089b7c8044c29a1b02983d7036981bd4354ec37",
+    },
 )
 use_repo(ruby, "bundle", "ruby", "ruby_toolchains")
 
