@@ -279,6 +279,7 @@ py_library(
         ["selenium/webdriver/common/**/*.py"],
         exclude = [
             "selenium/webdriver/common/bidi/**",
+            "selenium/webdriver/common/devtools/**",
         ],
     ),
     data = [
